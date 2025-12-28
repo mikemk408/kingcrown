@@ -24,7 +24,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Invalid signature" }, { status: 400 })
   }
 
-  const supabase = await createServerClient()
+  const supabase = await createClient()
 
   try {
     switch (event.type) {

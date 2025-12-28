@@ -1,4 +1,4 @@
-import { createServerClient } from "./supabase/server"
+import { createClient } from "./supabase/server"
 
 export type PlanType = "free" | "pro" | "enterprise"
 
@@ -15,7 +15,7 @@ export interface UserCredits {
  * Validates if a user has enough minutes for a project
  */
 export async function hasEnoughMinutes(userId: string, requestedMinutes: number): Promise<boolean> {
-  const supabase = await createServerClient()
+  const supabase = await createClient()
 
   const { data, error } = await supabase
     .from("user_credits")
@@ -38,7 +38,7 @@ export async function deductMinutes(
   projectId: string,
   description: string,
 ): Promise<{ success: boolean; error?: string }> {
-  const supabase = await createServerClient()
+  const supabase = await createClient()
 
   // 1. Check current balance again within transaction/logic
   const { data: credits, error: fetchError } = await supabase
@@ -84,7 +84,7 @@ export async function deductMinutes(
  * Resets user minutes (usually called via webhook on billing renewal)
  */
 export async function resetUserMinutes(userId: string): Promise<boolean> {
-  const supabase = await createServerClient()
+  const supabase = await createClient()
 
   const { error } = await supabase
     .from("user_credits")

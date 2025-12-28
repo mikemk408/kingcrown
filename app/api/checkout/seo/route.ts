@@ -10,7 +10,7 @@ export async function POST(req: Request) {
   const formData = await req.formData()
   const projectId = formData.get("projectId") as string
 
-  const supabase = await createServerClient()
+  const supabase = await createClient()
   const {
     data: { user },
   } = await supabase.auth.getUser()

@@ -9,7 +9,7 @@ import { RecentTransactions } from "@/components/admin/recent-transactions"
 import { CostBreakdown } from "@/components/admin/cost-breakdown"
 
 export default async function AdminDashboard() {
-  const supabase = await createServerClient()
+  const supabase = await createClient()
   const {
     data: { user },
   } = await supabase.auth.getUser()

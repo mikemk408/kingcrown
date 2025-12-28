@@ -33,7 +33,7 @@ export async function GET(request: Request) {
 
     // Store in database using a service role client or admin privileges
     // Since we're in an API route, we can use the server client
-    const supabase = await createServerClient()
+    const supabase = await createClient()
 
     const { error } = await supabase.from("connected_accounts").upsert({
       user_id: state,
