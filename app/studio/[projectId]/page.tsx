@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { createBrowserClient } from "@/lib/supabase/client"
+import { createClient } from "@/lib/supabase/client"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -12,7 +12,7 @@ export default function ProjectExportPage({ params }: { params: { projectId: str
   const [connectedAccounts, setConnectedAccounts] = useState<any[]>([])
   const [isPushing, setIsPushing] = useState(false)
   const [pushStatus, setPushStatus] = useState<"idle" | "success" | "error">("idle")
-  const supabase = createBrowserClient()
+  const supabase = createClient()
   const [seoPrice, setSeoPrice] = useState<number>(49.0)
 
   useEffect(() => {
@@ -230,3 +230,5 @@ export default function ProjectExportPage({ params }: { params: { projectId: str
     </div>
   )
 }
+
+
