@@ -1,3 +1,5 @@
+'use client'
+
 export function FOMOBanner() {
   return (
     <div className="bg-gradient-to-r from-red-950/30 via-orange-950/30 to-yellow-950/30 border border-orange-500/30 rounded-2xl p-8 max-w-4xl mx-auto">

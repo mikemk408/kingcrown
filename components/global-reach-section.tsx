@@ -4,12 +4,27 @@ import { useEffect, useState } from "react"
 
 export function GlobalReachSection() {
   const [rotation, setRotation] = useState(0)
+  const [isMobile, setIsMobile] = useState(false)
 
   useEffect(() => {
+    // Set initial mobile state
+    setIsMobile(window.innerWidth < 768)
+    
+    // Handle resize
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768)
+    }
+    
+    window.addEventListener('resize', handleResize)
+    
     const interval = setInterval(() => {
       setRotation((prev) => (prev + 0.5) % 360)
     }, 50)
-    return () => clearInterval(interval)
+    
+    return () => {
+      clearInterval(interval)
+      window.removeEventListener('resize', handleResize)
+    }
   }, [])
 
   const languages = [
@@ -54,7 +69,7 @@ export function GlobalReachSection() {
                     key={idx}
                     className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transition-all duration-300 pointer-events-none"
                     style={{
-                      transform: `rotateY(${angle}deg) translateZ(${window.innerWidth < 768 ? 160 : 250}px) scale(${scale})`,
+                      transform: `rotateY(${angle}deg) translateZ(${isMobile ? 160 : 250}px) scale(${scale})`,
                       zIndex,
                       opacity,
                     }}
