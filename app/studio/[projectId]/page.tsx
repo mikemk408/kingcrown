@@ -17,7 +17,7 @@ export default function ProjectExportPage({ params }: { params: { projectId: str
 
   useEffect(() => {
     async function fetchData() {
-      const { data: projectData } = await supabase.from("projects").select("*").eq("id", params.projectId).single()
+    const { data: projectData } = await supabase.from("videos").select("*").eq("id", params.projectId).single()
       setProject(projectData)
 
       const { data: accounts } = await supabase.from("connected_accounts").select("*")
